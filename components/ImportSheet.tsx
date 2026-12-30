@@ -44,6 +44,7 @@ function toStatus(v: unknown): NewApp["status"] {
   const s = String(v ?? "").toLowerCase();
   if (s.includes("interview")) return "interview";
   if (s.includes("offer")) return "offer";
+  if (/discard/.test(s)) return "discarded";
   if (/reject|declin|no reply|ghost/.test(s)) return "rejected";
   if (/saved|wish|bookmark/.test(s)) return "saved";
   return "applied";

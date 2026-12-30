@@ -7,7 +7,7 @@ import { useBusy } from "./Busy";
 
 const PILL: Record<Status, string> = {
   saved: "bg-slate-200 text-slate-800", applied: "bg-sky-100 text-sky-900", interview: "bg-amber-100 text-amber-900",
-  offer: "bg-emerald-100 text-emerald-900", rejected: "bg-rose-100 text-rose-900",
+  offer: "bg-emerald-100 text-emerald-900", rejected: "bg-rose-100 text-rose-900", discarded: "bg-zinc-100 text-zinc-600",
 };
 const field = "rounded border border-line bg-white px-3 py-2";
 const SIZES = [10, 25, 50, 100];
@@ -87,12 +87,12 @@ export default function Tracker({ initial }: { initial: App[] }) {
 
       {fail && <p role="alert" className="mb-4 rounded border border-rose-200 bg-rose-50 p-3 text-sm text-rose-800">{fail}</p>}
 
-      <div role="tablist" className="mb-4 grid grid-cols-3 gap-px overflow-hidden rounded border border-line bg-line sm:grid-cols-6">
+      <div role="tablist" className="mb-4 grid grid-cols-7 gap-px overflow-hidden rounded border border-line bg-line">
         {(["all", ...STATUSES] as const).map((s) => (
           <button key={s} role="tab" aria-selected={f === s} onClick={() => { setF(s); setPage(0); }}
-            className={`px-3 py-3 text-left ${f === s ? "bg-ink text-white" : "bg-white hover:bg-slate-50"}`}>
-            <span className="block font-display text-2xl font-bold">{counts[s]}</span>
-            <span className="text-sm capitalize">{s}</span>
+            className={`px-1.5 py-3 text-left sm:px-3 ${f === s ? "bg-ink text-white" : "bg-white hover:bg-slate-50"}`}>
+            <span className="block font-display text-xl font-bold sm:text-2xl">{counts[s]}</span>
+            <span className="block truncate text-xs capitalize sm:text-sm">{s}</span>
           </button>
         ))}
       </div>
