@@ -1,4 +1,4 @@
-export const STATUSES = ["saved", "applied", "interview", "offer", "rejected"] as const;
+export const STATUSES = ["saved", "applied", "interview", "offer", "rejected", "discarded"] as const;
 export type Status = (typeof STATUSES)[number];
 export type App = {
   id: string; company: string; role: string; status: Status;

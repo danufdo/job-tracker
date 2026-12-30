@@ -1,4 +1,4 @@
-create type app_status as enum ('saved','applied','interview','offer','rejected');
+create type app_status as enum ('saved','applied','interview','offer','rejected','discarded');
 
 create table applications (
   id uuid primary key default gen_random_uuid(),
